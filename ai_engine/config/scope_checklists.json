@@ -1,0 +1,41 @@
+{
+  "bedroom": [
+    {"name": "Wardrobe internal lighting", "category": "lighting", "unit": "nos", "qty": 2, "reason": "Often forgotten inside wardrobes"},
+    {"name": "Curtain rods", "category": "curtains", "unit": "rft", "qty": 10, "reason": "Required for all windows"},
+    {"name": "TV wall wiring conduit", "category": "electrical", "unit": "rft", "qty": 8, "reason": "Pre-lay before wall finishing"},
+    {"name": "Mirror (full-length or dresser)", "category": "furniture", "unit": "nos", "qty": 1, "reason": "Standard bedroom item"}
+  ],
+  "living room": [
+    {"name": "TV wall wiring conduit + backbox", "category": "electrical", "unit": "nos", "qty": 1, "reason": "Pre-lay before wall finishing"},
+    {"name": "Curtain rods + rings", "category": "curtains", "unit": "rft", "qty": 14, "reason": "Required for all windows"},
+    {"name": "Sofa side-table power socket", "category": "electrical", "unit": "nos", "qty": 2, "reason": "Commonly needed near seating"},
+    {"name": "Ceiling fan provision (wiring + hook)", "category": "electrical", "unit": "nos", "qty": 1, "reason": "Frequently overlooked in AC rooms"}
+  ],
+  "kitchen": [
+    {"name": "Under-cabinet LED strip lighting", "category": "lighting", "unit": "rft", "qty": 10, "reason": "Improves workspace visibility"},
+    {"name": "Chimney electrical provision", "category": "electrical", "unit": "nos", "qty": 1, "reason": "High-load circuit required"},
+    {"name": "Water purifier provision (tap + drain)", "category": "plumbing", "unit": "nos", "qty": 1, "reason": "Often added after handover causing rework"},
+    {"name": "Backsplash tiling", "category": "flooring", "unit": "sqft", "qty": 25, "reason": "Wall tiles behind hob and sink"}
+  ],
+  "bathroom": [
+    {"name": "Exhaust fan provision", "category": "electrical", "unit": "nos", "qty": 1, "reason": "Ventilation requirement"},
+    {"name": "Mirror with LED frame", "category": "lighting", "unit": "nos", "qty": 1, "reason": "Standard vanity item"},
+    {"name": "Towel rails / hooks", "category": "carpentry", "unit": "nos", "qty": 3, "reason": "Often omitted from scope"},
+    {"name": "Waterproofing (floor + 300 mm walls)", "category": "plumbing", "unit": "sqft", "qty": 60, "reason": "Mandatory before tiling"}
+  ],
+  "office": [
+    {"name": "Cable management trunking", "category": "electrical", "unit": "rft", "qty": 12, "reason": "Data and power below desks"},
+    {"name": "Dedicated 15A socket for workstation", "category": "electrical", "unit": "nos", "qty": 2, "reason": "High-load requirement"},
+    {"name": "Whiteboard / pin-board backing panel", "category": "carpentry", "unit": "sqft", "qty": 20, "reason": "Often added as an afterthought"}
+  ],
+  "dining room": [
+    {"name": "Pendant light above dining table", "category": "lighting", "unit": "nos", "qty": 1, "reason": "Focal point lighting"},
+    {"name": "Crockery / display unit", "category": "furniture", "unit": "nos", "qty": 1, "reason": "Common dining room element"},
+    {"name": "Wall art or accent panel", "category": "carpentry", "unit": "sqft", "qty": 15, "reason": "Feature wall behind dining set"}
+  ],
+  "kids room": [
+    {"name": "Safety socket covers / RCD protection", "category": "electrical", "unit": "nos", "qty": 4, "reason": "Child safety requirement"},
+    {"name": "Study table with integrated lighting provision", "category": "lighting", "unit": "nos", "qty": 1, "reason": "Often omitted for young children"},
+    {"name": "Wall-mounted blackboard / whiteboard panel", "category": "carpentry", "unit": "sqft", "qty": 12, "reason": "Popular in kids rooms"}
+  ]
+}

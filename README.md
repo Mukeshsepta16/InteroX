@@ -155,4 +155,5 @@ mobile_app    lib/{screens,providers,core,widgets}
 ```
 All routes are under `/api/v1`: `auth/*`, `users`, `staff`, `projects` (+`/progress`, `/portfolio`), `portfolio`, `bookings`, `quotations` (+`/respond`), `invoices`, `payments` (`create-order`, `verify`, `manual`), `expenses`, `support` (+`/replies`), `reviews`, `services`, `room-analysis`, `ai-designs` (`generate`, `jobs/:id`, `:id/favourite`, `:id/request-implementation`, `estimate-cost`, `recommendations`), `design-references`, `uploads`, `me/summary`, `reports/*`, `ai/health`.
 #   I n t e r o X  
+ #   I n t e r o X  
  
