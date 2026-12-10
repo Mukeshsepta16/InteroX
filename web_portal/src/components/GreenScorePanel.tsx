@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Leaf, AlertCircle, Loader2, ArrowRight } from 'lucide-react';
-import { apiClient } from '../api/client';
+import { api } from '../api/client';
 
 interface GreenScoreBreakdownItem {
   name: string;
@@ -73,7 +73,7 @@ export default function GreenScorePanel({ quotationId }: Props) {
     setLoading(true);
     setError('');
     try {
-      const res: any = await apiClient.get(`/quotations/${quotationId}/green-score`);
+      const res: any = await api.get(`/quotations/${quotationId}/green-score`);
       setData(res.data || null);
     } catch (e: any) {
       setError(e.message || 'Failed to compute green score');

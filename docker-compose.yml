@@ -1,0 +1,66 @@
+services:
+  mongodb:
+    image: mongo:7
+    restart: always
+    volumes:
+      - mongodb_data:/data/db
+
+  ai_engine:
+    build: ./ai_engine
+    restart: always
+    env_file: .env
+    environment:
+      BACKEND_WEBHOOK_URL: http://backend:5000/api/v1/ai-designs/webhook
+    volumes:
+      - ai_generated_outputs:/app/generated_outputs
+
+  backend:
+    build: ./backend
+    restart: always
+    depends_on:
+      - mongodb
+      - ai_engine
+    env_file: .env
+    environment:
+      MONGODB_URI: mongodb://mongodb:27017/interiox
+      AI_ENGINE_URL: http://ai_engine:8000
+      UPLOADS_DIR: /app/uploads
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - backend_uploads:/app/uploads
+
+  web_portal:
+    build:
+      context: ./web_portal
+      args:
+        VITE_API_BASE_URL: https://api.${DOMAIN}/api/v1
+        VITE_GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
+    restart: always
+    ports:
+      - "127.0.0.1:8080:80"
+
+  caddy:
+    image: caddy:2
+    restart: always
+    depends_on:
+      - backend
+      - web_portal
+    env_file: .env
+    environment:
+      DOMAIN: ${DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  mongodb_data:
+  backend_uploads:
+  ai_generated_outputs:
+  caddy_data:
+  caddy_config:

@@ -1,0 +1,11 @@
+
+.idea/
+.vscode/
+.pytest_cache/
+node_modules/
+**/node_modules/
+ai_engine/generated_outputs/*.jpg
+backend/uploads/*
+!backend/uploads/.gitkeep
+!ai_engine/generated_outputs/.gitkeep
+.env

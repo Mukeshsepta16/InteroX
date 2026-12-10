@@ -23,6 +23,7 @@ import { CatalogPage } from './pages/CatalogPage';
 import { ReportsPage } from './pages/ReportsPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { RateCardPage } from './pages/RateCardPage';
+import VendorPage from './pages/VendorPage';
 
 const ProtectedRoute: React.FC<{
   path: string;
@@ -193,6 +194,14 @@ export const App: React.FC = () => {
               element={
                 <ProtectedRoute path="/rate-cards">
                   <RateCardPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="vendors"
+              element={
+                <ProtectedRoute path="/vendors">
+                  <VendorPage />
                 </ProtectedRoute>
               }
             />

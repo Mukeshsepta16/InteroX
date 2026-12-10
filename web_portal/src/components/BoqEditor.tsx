@@ -11,6 +11,8 @@ import {
 } from 'lucide-react';
 import { api, errMsg } from '../api/client';
 import { btnPrimary, btnGhost, inputCls, fmtINR, ErrorBox } from './ui';
+import MaterialOptimizerPanel from './MaterialOptimizerPanel';
+import GreenScorePanel from './GreenScorePanel';
 
 type Tier = 'economy' | 'standard' | 'premium';
 
@@ -388,6 +390,14 @@ export const BoqEditor: React.FC<Props> = ({ quotation, onUpdated }) => {
           <p className="text-xs text-[#999]">
             Copies these lines to the official quotation totals. Requires designer review before sending to customer.
           </p>
+        </div>
+      )}
+
+      {/* BuildSense: Material Optimizer + Green Score */}
+      {localItems.length > 0 && (
+        <div className="mt-4 space-y-4">
+          <MaterialOptimizerPanel quotationId={String(quotation._id)} />
+          <GreenScorePanel quotationId={String(quotation._id)} />
         </div>
       )}
     </div>

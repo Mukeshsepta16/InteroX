@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Layers, TrendingDown, AlertCircle, Loader2 } from 'lucide-react';
-import { apiClient } from '../api/client';
+import { api } from '../api/client';
 
 interface MaterialItem {
   name: string;
@@ -37,7 +37,7 @@ export default function MaterialOptimizerPanel({ quotationId }: Props) {
     setLoading(true);
     setError('');
     try {
-      const res: any = await apiClient.post(`/quotations/${quotationId}/optimize-materials`, {});
+      const res: any = await api.post(`/quotations/${quotationId}/optimize-materials`, {});
       setResult(res.data || null);
     } catch (e: any) {
       setError(e.message || 'Optimisation failed');

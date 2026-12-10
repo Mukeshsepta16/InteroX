@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Building2, Plus, Star, Truck, Edit2, Check, X, ChevronDown, ChevronUp } from 'lucide-react';
-import { apiClient } from '../api/client';
+import { api } from '../api/client';
 
 interface Vendor {
   _id: string;
@@ -58,7 +58,7 @@ export default function VendorPage() {
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const res: any = await apiClient.get('/vendors');
+      const res: any = await api.get('/vendors');
       setVendors(res.data || []);
     } catch (e: any) {
       setError(e.message || 'Failed to load vendors');
@@ -74,7 +74,7 @@ export default function VendorPage() {
     setExpandedId(id);
     if (!vendorRates[id]) {
       try {
-        const res: any = await apiClient.get(`/vendors/${id}`);
+        const res: any = await api.get(`/vendors/${id}`);
         setVendorRates(prev => ({ ...prev, [id]: res.data?.rates || [] }));
       } catch { /* non-fatal */ }
     }
@@ -84,7 +84,7 @@ export default function VendorPage() {
     e.preventDefault();
     setSaving(true);
     try {
-      await apiClient.post('/vendors', {
+      await api.post('/vendors', {
         name: form.name.trim(),
         categories: form.categories.split(',').map(c => c.trim()).filter(Boolean),
         rating: Number(form.rating),
@@ -105,7 +105,7 @@ export default function VendorPage() {
 
   const toggleActive = async (v: Vendor) => {
     try {
-      await apiClient.patch(`/vendors/${v._id}`, { isActive: !v.isActive });
+      await api.patch(`/vendors/${v._id}`, { isActive: !v.isActive });
       load();
     } catch (e: any) {
       alert(e.message);

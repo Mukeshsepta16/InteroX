@@ -19,7 +19,8 @@ import {
   Shield,
   UserCircle,
   Wrench,
-  Tag
+  Tag,
+  Building2
 } from 'lucide-react';
 
 import { useAuth } from '../context/AuthContext';
@@ -61,6 +62,7 @@ export const NAV_ROLES: Record<string, string[]> = {
 
   // BuildSense
   '/rate-cards': ADMINS,
+  '/vendors': ADMINS,
 };
 
 type NavItem = {
@@ -148,6 +150,12 @@ const staffNavItems: NavItem[] = [
     to: '/rate-cards',
     label: 'Rate Cards',
     icon: Tag,
+    group: 'buildsense'
+  },
+  {
+    to: '/vendors',
+    label: 'Vendors',
+    icon: Building2,
     group: 'buildsense'
   }
 ];

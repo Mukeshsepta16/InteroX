@@ -1,0 +1,7 @@
+app.{$DOMAIN} {
+	reverse_proxy web_portal:80
+}
+
+api.{$DOMAIN} {
+	reverse_proxy backend:5000
+}
